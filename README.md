@@ -28,6 +28,29 @@ All methods use **512 × 410** images and share the split, released COLMAP camer
 
 Time is measured in seconds from the first valid frame, preserving the recorded sampling intervals. Where normalized time is required, use `u_i = (t_i - t_0) / (t_(n-1) - t_0)`. Future test timestamps consequently exceed 1; do not clamp them or normalize by the full sequence duration.
 
+## Training and test rendering
+
+From the repository root, build the CUDA extensions with Python 3.7 and the CUDA 11.7 toolkit.
+
+```bash
+python -m pip install -r requirements.txt
+python setup.py build_ext --inplace
+```
+
+Set the data path to the RHD directory containing `<scene>/thermal/`. Train each scene and evaluate its held-out future frames under CFE-20.
+
+```bash
+python train.py --data /path/to/RHD --output output
+```
+
+Render and score the test frames again from the saved scene checkpoints.
+
+```bash
+python train.py --data /path/to/RHD --output output --evaluate-only
+```
+
+Test images are written to `output/<scene>/renders/` and scene-averaged results to `output/summary.json`.
+
 ## Acknowledgements
 
 This work builds on 3D Gaussian Splatting infrastructure and is inspired by recent thermal 3DGS work. We thank the authors of:

@@ -1,0 +1,7 @@
+--extra-index-url https://download.pytorch.org/whl/cu116
+torch==1.12.1+cu116
+torchvision==0.13.1+cu116
+numpy==1.21.6
+scipy==1.7.3
+Pillow==9.5.0
+lpips==0.1.4
